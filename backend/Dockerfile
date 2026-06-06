@@ -2,10 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system deps (PyMuPDF needs these)
+# No C build tools needed — using pypdf (pure Python)
 RUN apt-get update && apt-get install -y \
-    libmupdf-dev \
-    libfreetype6-dev \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python deps first (cached unless requirements.txt changes)
