@@ -33,6 +33,12 @@ export interface QueryResponse {
   latency_ms: number;
 }
 
+export interface QuizRequest {
+  doc_id: string;
+  num_questions: number;
+  difficulty: string;
+}
+
 export interface QuizOption {
   label: string;
   text: string;
